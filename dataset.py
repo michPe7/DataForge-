@@ -31,10 +31,7 @@ class Dataset:
 
 
 if __name__ == "__main__":
-    datos = [1,67,9,4]
+    datos = [1,2,3]
     dataset = Dataset("Prueba uno", datos)
-    print(dataset.cantidad)
-    data = dataset.datos
-    data.append(50)
-    print(data)
-    print(dataset.datos)
+    print(dataset.esta_vacio())
+   
