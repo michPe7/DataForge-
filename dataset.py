@@ -27,7 +27,7 @@ class Dataset:
         if not self.__datos:
             return True
         return False 
-
+    
 
 
 if __name__ == "__main__":

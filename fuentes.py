@@ -39,6 +39,8 @@ class FuenteCSV(FuenteDatos):
                 return Dataset(self.nombre,data)
         except FileNotFoundError:
             raise FileNotFoundError("EL ARCHIVO NO HA SIDO ENCONTRADO")
+        except csv.Error:
+            raise ValueError("ERROR AL LEER EL CSV")
 
 class FuenteJSON(FuenteDatos):
     def __init__(self, nombre, ruta:str):
@@ -53,11 +55,7 @@ class FuenteJSON(FuenteDatos):
                 datos = json.load(archivo)
                 if not isinstance(datos, list):
                     raise ValueError("JSON INVALIDO")
-                for dato in datos:
-                    if isinstance(dato, bool) or not isinstance(dato, (int, float)):
-                        raise ValueError("DATOS DEL JSON NO NUMERICOS")
-                    data.append(dato)
-            return Dataset(self.nombre,data)
+            return Dataset(self.nombre,datos)
 
         except FileNotFoundError:
             raise FileNotFoundError("ARCHIVO NO ENCONTRADO")
@@ -67,11 +65,11 @@ class FuenteJSON(FuenteDatos):
 class FuenteMemoria(FuenteDatos):
     def __init__(self, nombre:str, datos:list):
         super().__init__(nombre)
+        if type(datos) != list:
+            raise TypeError("DATOS NO VALIDOS")
         self.datos:list = datos.copy()
 
     def extraer(self) -> Dataset:
-        if not isinstance(self.datos) != list:
-            raise TypeError("DATOS NO VALIDOS")
         return Dataset(self.nombre, self.datos.copy())
 
 
