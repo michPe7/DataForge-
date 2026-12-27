@@ -69,7 +69,3 @@ class Pipeline:
         return resultado
 
 
-x = Normalizador()
-data = Dataset("sepere",[5, 5, 5])
-print(x.transformar(data).datos)
-print(data.datos)
